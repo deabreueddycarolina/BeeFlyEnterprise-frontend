@@ -218,16 +218,27 @@ const renderReviews = () => {
     const card = document.createElement('div');
     card.className = 'bg-white p-5 rounded-lg shadow';
 
-    card.innerHTML = `
-      <div class="flex items-center justify-between mb-3">
-        <div>
-          <p class="font-semibold">${review.name}</p>
-          <p class="text-sm text-gray-500">${review.location}</p>
-        </div>
-        <span class="text-xs uppercase tracking-wide text-yellow-700">Customer</span>
-      </div>
-      <p class="text-gray-700">${review.text}</p>
-    `;
+    const header = document.createElement('div');
+    header.className = 'flex items-center justify-between mb-3';
+
+    const identity = document.createElement('div');
+    const name = document.createElement('p');
+    name.className = 'font-semibold';
+    name.textContent = review.name;
+    const location = document.createElement('p');
+    location.className = 'text-sm text-gray-500';
+    location.textContent = review.location;
+    identity.append(name, location);
+
+    const label = document.createElement('span');
+    label.className = 'text-xs uppercase tracking-wide text-yellow-700';
+    label.textContent = 'Customer';
+    header.append(identity, label);
+
+    const text = document.createElement('p');
+    text.className = 'text-gray-700';
+    text.textContent = review.text;
+    card.append(header, text);
 
     reviewList.appendChild(card);
   });
@@ -258,4 +269,7 @@ document.querySelector('#reviewForm').addEventListener('submit', (e) => {
   document.querySelector('#reviewName').value = '';
   document.querySelector('#reviewLocation').value = '';
   document.querySelector('#reviewText').value = '';
+  document.querySelector('#reviewPublishConsent').checked = false;
+  document.querySelector('#reviewGenuineConsent').checked = false;
+  document.querySelector('#reviewLegalConsent').checked = false;
 });
